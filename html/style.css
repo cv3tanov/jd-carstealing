@@ -1,0 +1,279 @@
+:root {
+    font-family: Arial, Helvetica, sans-serif;
+    --background: #0e111a;
+    --background-soft: rgba(14, 17, 26, 0.92);
+    --success: #23af57;
+    --danger: #d71f3e;
+    --text: #fff;
+    --muted: #2a2e38;
+}
+
+* {
+    box-sizing: border-box;
+    user-select: none;
+}
+
+html,
+body,
+#app {
+    width: 100%;
+    height: 100%;
+    margin: 0;
+    overflow: hidden;
+    background: rgba(0, 0, 0, 0) !important;
+}
+
+body {
+    opacity: 1;
+    visibility: visible;
+}
+
+body.nui-hidden {
+    opacity: 0;
+    visibility: hidden;
+    pointer-events: none;
+}
+
+body.nui-visible {
+    opacity: 1;
+    visibility: visible;
+    pointer-events: auto;
+}
+
+button,
+input {
+    font: inherit;
+}
+
+.hidden {
+    display: none !important;
+}
+
+.panel,
+.game {
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    width: min(62vmin, 680px);
+    min-width: 320px;
+    transform: translate(-50%, -50%);
+    color: var(--text);
+    background: var(--background);
+}
+
+.panel {
+    height: min(62vmin, 680px);
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    padding: 2rem;
+    text-align: center;
+}
+
+.status-icon {
+    width: 3.5rem;
+    height: 3.5rem;
+    margin-bottom: 1rem;
+    border: 0.35rem solid rgba(255, 255, 255, 0.18);
+    border-top-color: var(--success);
+    border-radius: 50%;
+    animation: spin 900ms linear infinite;
+}
+
+.status-icon.success {
+    border: 0;
+    animation: none;
+}
+
+.status-icon.success::before {
+    content: "✓";
+    color: var(--success);
+    font-size: 3.5rem;
+    font-weight: 700;
+}
+
+.status-icon.failure {
+    border: 0;
+    animation: none;
+}
+
+.status-icon.failure::before {
+    content: "×";
+    color: var(--danger);
+    font-size: 4rem;
+    font-weight: 700;
+}
+
+.grid {
+    display: grid;
+    width: min(60vmin, 660px);
+    height: min(60vmin, 660px);
+    gap: 0.35vmin;
+    padding: 1rem;
+    background: var(--background);
+}
+
+.timer {
+    padding: 1rem 1.25rem;
+    background: var(--background);
+}
+
+.timer::before {
+    content: "";
+    display: block;
+    width: 100%;
+    height: 0.45rem;
+    border-radius: 1rem;
+    background: var(--muted);
+}
+
+.timer-fill {
+    width: 100%;
+    height: 0.45rem;
+    margin-top: -0.45rem;
+    border-radius: 1rem;
+    background: var(--danger);
+    transform-origin: left;
+}
+
+.timer-fill.running {
+    animation: timer var(--duration) linear forwards;
+}
+
+.path-cell {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background: rgba(255, 255, 255, 0.04);
+}
+
+.path-cell.route {
+    background: rgba(255, 255, 255, 0.2);
+}
+
+.path-cell.player {
+    background: var(--success);
+}
+
+.path-cell.error {
+    background: var(--danger);
+    animation: shake 250ms linear;
+}
+
+#spot-game {
+    background: transparent;
+}
+
+.spot-target {
+    width: 5rem;
+    margin: 0 auto 0.5rem;
+    padding: 0.35rem;
+    border: 2px solid var(--text);
+    background: var(--background-soft);
+    font-size: 3rem;
+    font-weight: 700;
+    text-align: center;
+}
+
+.spot-cell {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    border: 0;
+    background: #191919;
+    color: var(--text);
+    font-size: clamp(1rem, 3vmin, 2rem);
+    cursor: pointer;
+}
+
+.spot-cell:hover,
+.spot-cell:focus-visible {
+    outline: 2px solid var(--danger);
+    background: #292929;
+}
+
+#math-game {
+    padding: 1.5rem;
+}
+
+.math-help {
+    margin: 0 0 1rem;
+    text-align: center;
+}
+
+.math-grid {
+    display: grid;
+    grid-template-columns: repeat(4, 4.5rem);
+    justify-content: center;
+    gap: 0.65rem;
+}
+
+.math-input,
+.math-sum,
+.math-corner {
+    width: 4.5rem;
+    height: 4.5rem;
+    border-radius: 0.35rem;
+}
+
+.math-input {
+    border: 2px solid var(--text);
+    background: transparent;
+    color: var(--text);
+    font-size: 1.25rem;
+    text-align: center;
+}
+
+.math-sum {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background: var(--success);
+    font-weight: 700;
+}
+
+.math-corner {
+    background: transparent;
+}
+
+.math-actions {
+    display: flex;
+    justify-content: center;
+    gap: 0.75rem;
+    margin: 1.25rem 0;
+}
+
+.math-actions button {
+    padding: 0.55rem 1rem;
+    border: 2px solid var(--text);
+    border-radius: 0.3rem;
+    background: transparent;
+    color: var(--text);
+    cursor: pointer;
+}
+
+.math-actions button:hover,
+.math-actions button:focus-visible {
+    background: var(--text);
+    color: #000;
+}
+
+@keyframes spin {
+    to { transform: rotate(360deg); }
+}
+
+@keyframes timer {
+    to { transform: scaleX(0); }
+}
+
+@keyframes shake {
+    25% { transform: rotate(7deg); }
+    75% { transform: rotate(-7deg); }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    *, *::before, *::after {
+        animation-duration: 1ms !important;
+    }
+}

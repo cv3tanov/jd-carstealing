@@ -1,0 +1,40 @@
+<!doctype html>
+<html lang="bg">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>JD Car Stealing</title>
+    <link rel="stylesheet" href="style.css?v=3.0.0">
+</head>
+<body class="nui-hidden">
+    <main id="app" aria-live="polite">
+        <section id="status-screen" class="panel hidden">
+            <div id="status-icon" class="status-icon" aria-hidden="true"></div>
+            <p id="status-text"></p>
+        </section>
+
+        <section id="path-game" class="game hidden" aria-label="Миниигра с път">
+            <div id="path-grid" class="grid"></div>
+            <div class="timer"><div id="path-timer" class="timer-fill"></div></div>
+        </section>
+
+        <section id="spot-game" class="game hidden" aria-label="Открий символа">
+            <div id="spot-target" class="spot-target"></div>
+            <div id="spot-grid" class="grid"></div>
+            <div class="timer"><div id="spot-timer" class="timer-fill"></div></div>
+        </section>
+
+        <section id="math-game" class="game hidden" aria-label="Математическа миниигра">
+            <p class="math-help">Попълни числата от 1 до 9 така, че сборовете да съвпадат.</p>
+            <div id="math-grid" class="math-grid"></div>
+            <div class="math-actions">
+                <button id="math-clear" type="button">Изчисти</button>
+                <button id="math-submit" type="button">Провери</button>
+            </div>
+            <div class="timer"><div id="math-timer" class="timer-fill"></div></div>
+        </section>
+    </main>
+
+    <script src="js/main.js?v=3.0.0"></script>
+</body>
+</html>
